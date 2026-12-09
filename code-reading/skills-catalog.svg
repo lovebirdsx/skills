@@ -1,0 +1,606 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="2490" viewBox="0 0 1500 2490" role="img" aria-labelledby="title desc">
+  <title id="title">mattpocock/skills 技能图鉴</title>
+  <desc id="desc">逐个介绍仓库中 27 个随插件发布的技能：工程 20 个、生产力 7 个，按用户调用与模型调用分组，每张卡片说明它做什么、在流程中的位置与关键依赖；末尾列出 13 个非发布技能。</desc>
+
+  <defs>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="0.35" stop-color="#0284C7"/>
+      <stop offset="0.68" stop-color="#059669"/>
+      <stop offset="1" stop-color="#B45309"/>
+    </linearGradient>
+    <style>
+      text { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'JetBrains Mono', 'Consolas', 'SFMono-Regular', monospace; }
+      .h2 { font-size: 23px; font-weight: 700; fill: #0F172A; }
+      .card-title { font-size: 17.5px; font-weight: 700; fill: #0F172A; }
+      .sub { font-size: 12px; fill: #64748B; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="2490" fill="#F6F7F9"/>
+
+  <!-- ============ HEADER ============ -->
+  <rect width="1500" height="170" fill="#0F172A"/>
+  <circle cx="1330" cy="10" r="150" fill="#4F46E5" opacity="0.13"/>
+  <circle cx="1460" cy="170" r="120" fill="#059669" opacity="0.10"/>
+  <rect y="166" width="1500" height="4" fill="url(#accent)"/>
+
+  <text x="64" y="76" font-size="34" font-weight="700" fill="#FFFFFF">技能图鉴 · Skill Catalog</text>
+  <text x="64" y="109" font-size="15.5" fill="#CBD5E1">27 个发布技能逐个说明：做什么、谁能调用、在流程中的位置；末尾附 13 个非发布技能</text>
+  <text x="64" y="140" font-size="12" fill="#94A3B8">mattpocock/skills v1.3.2   ·   依据 SKILL.md frontmatter 与 README 整理   ·   斜杠名称即技能名</text>
+
+  <g font-size="11.5" font-weight="600">
+    <rect x="1080" y="52" width="110" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="1135" y="71" text-anchor="middle" fill="#E2E8F0">27 个技能</text>
+    <rect x="1202" y="52" width="160" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="1282" y="71" text-anchor="middle" fill="#E2E8F0">16 用户 · 11 模型</text>
+    <rect x="1374" y="52" width="72" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="1410" y="71" text-anchor="middle" fill="#E2E8F0" class="mono">v1.3.2</text>
+  </g>
+
+  <!-- ============ SECTION 01: QUICK MAP ============ -->
+  <g>
+    <rect x="64" y="200" width="34" height="34" rx="9" fill="#4F46E5"/>
+    <text x="81" y="223" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">01</text>
+    <text x="112" y="225" class="h2">按流程找技能</text>
+    <text x="380" y="224" font-size="12.5" fill="#64748B">同一批技能，按使用时刻重排；详细说明在下方的完整图鉴里</text>
+  </g>
+
+  <!-- Stage cards -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="240" width="216" height="178" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="240" width="216" height="4" rx="2" fill="#4F46E5"/>
+    <text x="84" y="272" font-size="15" font-weight="700" fill="#0F172A">准备</text>
+    <text x="84" y="290" font-size="9.5" fill="#94A3B8" class="mono">SETUP</text>
+    <text x="84" y="318" font-size="9.5" fill="#334155" class="mono">setup-matt-pocock-skills</text>
+    <text x="84" y="368" font-size="10.5" fill="#64748B">每仓库一次，配置</text>
+    <text x="84" y="384" font-size="10.5" fill="#64748B">tracker、标签与文档</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="298" y="240" width="216" height="178" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="298" y="240" width="216" height="4" rx="2" fill="#7C3AED"/>
+    <text x="318" y="272" font-size="15" font-weight="700" fill="#0F172A">想清楚</text>
+    <text x="318" y="290" font-size="9.5" fill="#94A3B8" class="mono">ALIGN</text>
+    <g font-size="10.5" fill="#334155" class="mono">
+      <text x="318" y="318">grill-with-docs · grill-me</text>
+      <text x="318" y="340">grilling · ask-matt</text>
+      <text x="318" y="362">prototype · research</text>
+    </g>
+    <text x="318" y="388" font-size="10.5" fill="#64748B">另：to-questionnaire 问人</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="532" y="240" width="216" height="178" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="532" y="240" width="216" height="4" rx="2" fill="#0284C7"/>
+    <text x="552" y="272" font-size="15" font-weight="700" fill="#0F172A">规划</text>
+    <text x="552" y="290" font-size="9.5" fill="#94A3B8" class="mono">PLAN</text>
+    <g font-size="10.5" fill="#334155" class="mono">
+      <text x="552" y="318">to-spec</text>
+      <text x="552" y="340">to-tickets</text>
+      <text x="552" y="362">wayfinder</text>
+    </g>
+    <text x="552" y="388" font-size="10.5" fill="#64748B">从对话到可执行工单</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="766" y="240" width="216" height="178" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="766" y="240" width="216" height="4" rx="2" fill="#059669"/>
+    <text x="786" y="272" font-size="15" font-weight="700" fill="#0F172A">构建</text>
+    <text x="786" y="290" font-size="9.5" fill="#94A3B8" class="mono">BUILD</text>
+    <g font-size="10" fill="#334155" class="mono">
+      <text x="786" y="318">implement · implement-spec</text>
+      <text x="786" y="340">tdd</text>
+      <text x="786" y="362">diagnosing-bugs</text>
+    </g>
+    <text x="786" y="388" font-size="10.5" fill="#64748B">逐切片实现</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1000" y="240" width="216" height="178" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1000" y="240" width="216" height="4" rx="2" fill="#BE123C"/>
+    <text x="1020" y="272" font-size="15" font-weight="700" fill="#0F172A">交付</text>
+    <text x="1020" y="290" font-size="9.5" fill="#94A3B8" class="mono">SHIP</text>
+    <g font-size="10.5" fill="#334155" class="mono">
+      <text x="1020" y="318">code-review · pr</text>
+      <text x="1020" y="340">retro</text>
+    </g>
+    <text x="1020" y="388" font-size="10.5" fill="#64748B">审查、证据、复盘</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1234" y="240" width="216" height="178" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1234" y="240" width="216" height="4" rx="2" fill="#B45309"/>
+    <text x="1254" y="272" font-size="15" font-weight="700" fill="#0F172A">保养</text>
+    <text x="1254" y="290" font-size="9.5" fill="#94A3B8" class="mono">MAINTAIN</text>
+    <g font-size="9.5" fill="#334155" class="mono">
+      <text x="1254" y="318">improve-codebase-architecture</text>
+      <text x="1254" y="340">domain-modeling</text>
+      <text x="1254" y="362">codebase-design</text>
+    </g>
+    <text x="1254" y="388" font-size="10.5" fill="#64748B">让代码库适合 agent</text>
+  </g>
+
+  <!-- ============ SECTION 02: ENGINEERING ============ -->
+  <g>
+    <rect x="64" y="464" width="34" height="34" rx="9" fill="#059669"/>
+    <text x="81" y="487" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">02</text>
+    <text x="112" y="489" class="h2">Engineering · 20 个技能</text>
+    <text x="420" y="488" font-size="12.5" fill="#64748B">日常代码工作；用户调用 11 个，模型调用 9 个</text>
+  </g>
+
+  <text x="64" y="518" font-size="12" font-weight="700" fill="#4F46E5">用户调用 · USER-INVOKED · 11</text>
+
+  <!-- 1 ask-matt -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="536" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="536" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="86" y="566" font-size="14" font-weight="700" fill="#0F172A" class="mono">/ask-matt</text>
+    <rect x="428" y="548" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="460" y="562" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="86" y="590" font-size="12" fill="#475569">不确定用哪个技能时，说出你的处境，</text>
+    <text x="86" y="608" font-size="12" fill="#475569">它推荐合适的技能或整条流程。</text>
+    <circle cx="88" cy="626" r="3" fill="#4F46E5"/>
+    <text x="98" y="630" font-size="10.5" fill="#64748B">位置 · 导航 · 路由所有用户调用技能</text>
+  </g>
+
+  <!-- 2 grill-with-docs -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="536" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="536" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="556" y="566" font-size="14" font-weight="700" fill="#0F172A" class="mono">/grill-with-docs</text>
+    <rect x="898" y="548" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="930" y="562" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="556" y="590" font-size="12" fill="#475569">逐轮追问，把计划或设计问到没有模糊分支；</text>
+    <text x="556" y="608" font-size="12" fill="#475569">同时沉淀 GLOSSARY.md 与 ADR。</text>
+    <circle cx="558" cy="626" r="3" fill="#4F46E5"/>
+    <text x="568" y="630" font-size="10.5" fill="#64748B">位置 · 入口 · 调用 /grilling + /domain-modeling</text>
+  </g>
+
+  <!-- 3 triage -->
+  <g filter="url(#shadow)">
+    <rect x="1004" y="536" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1004" y="536" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="1026" y="566" font-size="14" font-weight="700" fill="#0F172A" class="mono">/triage</text>
+    <rect x="1368" y="548" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="1400" y="562" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="1026" y="590" font-size="12" fill="#475569">把外部 issue 与 PR 推过 triage 角色状态机，</text>
+    <text x="1026" y="608" font-size="12" fill="#475569">分类、核实、必要时追问，产出 agent-ready 简报。</text>
+    <circle cx="1028" cy="626" r="3" fill="#B45309"/>
+    <text x="1038" y="630" font-size="10.5" fill="#64748B">位置 · 匝道 · 内部跑 /grilling</text>
+  </g>
+
+  <!-- 4 improve-codebase-architecture -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="656" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="656" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="86" y="686" font-size="14" font-weight="700" fill="#0F172A" class="mono">/improve-codebase-architecture</text>
+    <rect x="428" y="668" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="460" y="682" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="86" y="710" font-size="12" fill="#475569">扫描代码库的深化机会，生成可视 HTML 报告；</text>
+    <text x="86" y="728" font-size="12" fill="#475569">针对你选中的方向继续 grilling。</text>
+    <circle cx="88" cy="746" r="3" fill="#7C3AED"/>
+    <text x="98" y="750" font-size="10.5" fill="#64748B">位置 · 保养 · 选中方向后进 /grill-with-docs</text>
+  </g>
+
+  <!-- 5 setup-matt-pocock-skills -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="656" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="656" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="556" y="686" font-size="14" font-weight="700" fill="#0F172A" class="mono">/setup-matt-pocock-skills</text>
+    <rect x="898" y="668" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="930" y="682" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="556" y="710" font-size="12" fill="#475569">每个仓库跑一次：配置 issue tracker、</text>
+    <text x="556" y="728" font-size="12" fill="#475569">triage 标签词汇与领域文档布局。</text>
+    <circle cx="558" cy="746" r="3" fill="#4F46E5"/>
+    <text x="568" y="750" font-size="10.5" fill="#64748B">位置 · 前置 · 其他工程技能的前提</text>
+  </g>
+
+  <!-- 6 to-spec -->
+  <g filter="url(#shadow)">
+    <rect x="1004" y="656" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1004" y="656" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="1026" y="686" font-size="14" font-weight="700" fill="#0F172A" class="mono">/to-spec</text>
+    <rect x="1368" y="668" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="1400" y="682" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="1026" y="710" font-size="12" fill="#475569">把当前对话整理成 spec 并发到 issue tracker；</text>
+    <text x="1026" y="728" font-size="12" fill="#475569">不做新采访，只综合已经讨论过的内容。</text>
+    <circle cx="1028" cy="746" r="3" fill="#0284C7"/>
+    <text x="1038" y="750" font-size="10.5" fill="#64748B">位置 · 规划 · 多会话构建的起点</text>
+  </g>
+
+  <!-- 7 to-tickets -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="776" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="776" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="86" y="806" font-size="14" font-weight="700" fill="#0F172A" class="mono">/to-tickets</text>
+    <rect x="428" y="788" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="460" y="802" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="86" y="830" font-size="12" fill="#475569">把计划、spec 或对话拆成 tracer-bullet 工单，</text>
+    <text x="86" y="848" font-size="12" fill="#475569">每张声明 blocking edges，可按依赖顺序推进。</text>
+    <circle cx="88" cy="866" r="3" fill="#0284C7"/>
+    <text x="98" y="870" font-size="10.5" fill="#64748B">位置 · 规划 · 产出 agent-ready 工单</text>
+  </g>
+
+  <!-- 8 implement -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="776" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="776" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="556" y="806" font-size="14" font-weight="700" fill="#0F172A" class="mono">/implement</text>
+    <rect x="898" y="788" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="930" y="802" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="556" y="830" font-size="12" fill="#475569">按 spec 或工单实现，在约定 seam 驱动 /tdd，</text>
+    <text x="556" y="848" font-size="12" fill="#475569">提交前用 /code-review 收尾。</text>
+    <circle cx="558" cy="866" r="3" fill="#059669"/>
+    <text x="568" y="870" font-size="10.5" fill="#64748B">位置 · 构建 · 驱动 /tdd，收尾 /code-review</text>
+  </g>
+
+  <!-- 9 implement-spec -->
+  <g filter="url(#shadow)">
+    <rect x="1004" y="776" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1004" y="776" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="1026" y="806" font-size="14" font-weight="700" fill="#0F172A" class="mono">/implement-spec</text>
+    <rect x="1368" y="788" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="1400" y="802" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="1026" y="830" font-size="12" fill="#475569">把整份 spec 当任务图，在 ready frontier 上</text>
+    <text x="1026" y="848" font-size="12" fill="#475569">并行跑实现子 agent，全部落在集成分支。</text>
+    <circle cx="1028" cy="866" r="3" fill="#059669"/>
+    <text x="1038" y="870" font-size="10.5" fill="#64748B">位置 · 构建 · 并行子 agent + 一次 /code-review</text>
+  </g>
+
+  <!-- 10 wayfinder -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="896" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="896" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="86" y="926" font-size="14" font-weight="700" fill="#0F172A" class="mono">/wayfinder</text>
+    <rect x="428" y="908" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="460" y="922" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="86" y="950" font-size="12" fill="#475569">为超出单会话的巨大工程铺一张决策地图，</text>
+    <text x="86" y="968" font-size="12" fill="#475569">逐个解决决策工单，直到通往目的地的路清晰。</text>
+    <circle cx="88" cy="986" r="3" fill="#B45309"/>
+    <text x="98" y="990" font-size="10.5" fill="#64748B">位置 · 匝道 · 地图清晰后交给 /to-spec</text>
+  </g>
+
+  <!-- 11 retro -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="896" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="896" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="556" y="926" font-size="14" font-weight="700" fill="#0F172A" class="mono">/retro</text>
+    <rect x="898" y="908" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="930" y="922" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="556" y="950" font-size="12" fill="#475569">回看一次会话，优先改进 agent 的工作环境：</text>
+    <text x="556" y="968" font-size="12" fill="#475569">导航、自动检查、编码标准、steering 文件、工具。</text>
+    <circle cx="558" cy="986" r="3" fill="#BE123C"/>
+    <text x="568" y="990" font-size="10.5" fill="#64748B">位置 · 收尾 · 调用 /writing-for-agents</text>
+  </g>
+
+  <text x="64" y="1030" font-size="12" font-weight="700" fill="#059669">模型调用 · MODEL-INVOKED · 9</text>
+
+  <!-- 12 prototype -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="1048" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="1048" width="5" height="104" rx="2.5" fill="#059669"/>
+    <text x="86" y="1078" font-size="14" font-weight="700" fill="#0F172A" class="mono">/prototype</text>
+    <rect x="428" y="1060" width="64" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="460" y="1074" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">模型调用</text>
+    <text x="86" y="1102" font-size="12" fill="#475569">用一次性代码回答一个设计问题：</text>
+    <text x="86" y="1120" font-size="12" fill="#475569">状态/逻辑用单个 HTML，UI 用可切换的多个变体。</text>
+    <circle cx="88" cy="1138" r="3" fill="#7C3AED"/>
+    <text x="98" y="1142" font-size="10.5" fill="#64748B">位置 · 探索 · 可用 /handoff 带进带出</text>
+  </g>
+
+  <!-- 13 diagnosing-bugs -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="1048" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="1048" width="5" height="104" rx="2.5" fill="#059669"/>
+    <text x="556" y="1078" font-size="14" font-weight="700" fill="#0F172A" class="mono">/diagnosing-bugs</text>
+    <rect x="898" y="1060" width="64" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="930" y="1074" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">模型调用</text>
+    <text x="556" y="1102" font-size="12" fill="#475569">难 bug 与性能回归的诊断循环：先造一条</text>
+    <text x="556" y="1120" font-size="12" fill="#475569">会对这个 bug 变红的反馈回路，再最小化、修复、回归。</text>
+    <circle cx="558" cy="1138" r="3" fill="#BE123C"/>
+    <text x="568" y="1142" font-size="10.5" fill="#64748B">位置 · 修复 · 修完后接 /retro</text>
+  </g>
+
+  <!-- 14 research -->
+  <g filter="url(#shadow)">
+    <rect x="1004" y="1048" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1004" y="1048" width="5" height="104" rx="2.5" fill="#059669"/>
+    <text x="1026" y="1078" font-size="14" font-weight="700" fill="#0F172A" class="mono">/research</text>
+    <rect x="1368" y="1060" width="64" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="1400" y="1074" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">模型调用</text>
+    <text x="1026" y="1102" font-size="12" fill="#475569">让后台 agent 查一手资料，把带引用的结论</text>
+    <text x="1026" y="1120" font-size="12" fill="#475569">写成仓库里的 Markdown，你继续做别的事。</text>
+    <circle cx="1028" cy="1138" r="3" fill="#64748B"/>
+    <text x="1038" y="1142" font-size="10.5" fill="#64748B">位置 · 调研 · 结论带回 /grill-with-docs</text>
+  </g>
+
+  <!-- 15 tdd -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="1168" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="1168" width="5" height="104" rx="2.5" fill="#059669"/>
+    <text x="86" y="1198" font-size="14" font-weight="700" fill="#0F172A" class="mono">/tdd</text>
+    <rect x="428" y="1180" width="64" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="460" y="1194" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">模型调用</text>
+    <text x="86" y="1222" font-size="12" fill="#475569">红绿重构循环的参考：好测试的标准、seam 的位置、</text>
+    <text x="86" y="1240" font-size="12" fill="#475569">反模式，以及一次只做一个垂直切片。</text>
+    <circle cx="88" cy="1258" r="3" fill="#059669"/>
+    <text x="98" y="1262" font-size="10.5" fill="#64748B">位置 · 构建 · 被 /implement 与 /implement-spec 驱动</text>
+  </g>
+
+  <!-- 16 domain-modeling -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="1168" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="1168" width="5" height="104" rx="2.5" fill="#059669"/>
+    <text x="556" y="1198" font-size="14" font-weight="700" fill="#0F172A" class="mono">/domain-modeling</text>
+    <rect x="898" y="1180" width="64" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="930" y="1194" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">模型调用</text>
+    <text x="556" y="1222" font-size="12" fill="#475569">主动打磨领域模型：挑战模糊术语，用边界场景</text>
+    <text x="556" y="1240" font-size="12" fill="#475569">压力测试，并即时更新 GLOSSARY.md 与 ADR。</text>
+    <circle cx="558" cy="1258" r="3" fill="#7C3AED"/>
+    <text x="568" y="1262" font-size="10.5" fill="#64748B">位置 · 词汇 · 被 /grill-with-docs 驱动</text>
+  </g>
+
+  <!-- 17 codebase-design -->
+  <g filter="url(#shadow)">
+    <rect x="1004" y="1168" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1004" y="1168" width="5" height="104" rx="2.5" fill="#059669"/>
+    <text x="1026" y="1198" font-size="14" font-weight="700" fill="#0F172A" class="mono">/codebase-design</text>
+    <rect x="1368" y="1180" width="64" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="1400" y="1194" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">模型调用</text>
+    <text x="1026" y="1222" font-size="12" fill="#475569">深模块设计的共享词汇：module、interface、depth、</text>
+    <text x="1026" y="1240" font-size="12" fill="#475569">seam、adapter、leverage、locality。</text>
+    <circle cx="1028" cy="1258" r="3" fill="#7C3AED"/>
+    <text x="1038" y="1262" font-size="10.5" fill="#64748B">位置 · 词汇 · 被 /tdd 与架构巡检引用</text>
+  </g>
+
+  <!-- 18 code-review -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="1288" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="1288" width="5" height="104" rx="2.5" fill="#059669"/>
+    <text x="86" y="1318" font-size="14" font-weight="700" fill="#0F172A" class="mono">/code-review</text>
+    <rect x="428" y="1300" width="64" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="460" y="1314" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">模型调用</text>
+    <text x="86" y="1342" font-size="12" fill="#475569">双轴审查：Standards 看仓库规范与 Fowler 坏味道，</text>
+    <text x="86" y="1360" font-size="12" fill="#475569">Spec 看是否忠实实现来源 issue/spec；并行子 agent。</text>
+    <circle cx="88" cy="1378" r="3" fill="#BE123C"/>
+    <text x="98" y="1382" font-size="10.5" fill="#64748B">位置 · 质量 · 两条轴跑在并行子 agent 里</text>
+  </g>
+
+  <!-- 19 pr -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="1288" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="1288" width="5" height="104" rx="2.5" fill="#059669"/>
+    <text x="556" y="1318" font-size="14" font-weight="700" fill="#0F172A" class="mono">/pr</text>
+    <rect x="898" y="1300" width="64" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="930" y="1314" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">模型调用</text>
+    <text x="556" y="1342" font-size="12" fill="#475569">PR 正文的形状：最小可视化摘要、前后对比证据、</text>
+    <text x="556" y="1360" font-size="12" fill="#475569">单向门/双向门判断与影响范围。</text>
+    <circle cx="558" cy="1378" r="3" fill="#B45309"/>
+    <text x="568" y="1382" font-size="10.5" fill="#64748B">位置 · 交付 · 写 PR 正文时自动触发</text>
+  </g>
+
+  <!-- 20 wizard -->
+  <g filter="url(#shadow)">
+    <rect x="1004" y="1288" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1004" y="1288" width="5" height="104" rx="2.5" fill="#059669"/>
+    <text x="1026" y="1318" font-size="14" font-weight="700" fill="#0F172A" class="mono">/wizard</text>
+    <rect x="1368" y="1300" width="64" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="1400" y="1314" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">模型调用</text>
+    <text x="1026" y="1342" font-size="12" fill="#475569">生成交互式 bash 向导，带人完成只有人才能做的</text>
+    <text x="1026" y="1360" font-size="12" fill="#475569">步骤：基础设施、凭证、第三方面板、一次性迁移。</text>
+    <circle cx="1028" cy="1378" r="3" fill="#64748B"/>
+    <text x="1038" y="1382" font-size="10.5" fill="#64748B">位置 · 工具 · 只在必须由人操作时触发</text>
+  </g>
+
+  <!-- ============ SECTION 03: PRODUCTIVITY ============ -->
+  <g>
+    <rect x="64" y="1442" width="34" height="34" rx="9" fill="#0284C7"/>
+    <text x="81" y="1465" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">03</text>
+    <text x="112" y="1467" class="h2">Productivity · 7 个技能</text>
+    <text x="420" y="1466" font-size="12.5" fill="#64748B">非代码工作流；用户调用 5 个，模型调用 2 个</text>
+  </g>
+
+  <text x="64" y="1496" font-size="12" font-weight="700" fill="#4F46E5">用户调用 · USER-INVOKED · 5</text>
+
+  <!-- 21 grill-me -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="1514" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="1514" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="86" y="1544" font-size="14" font-weight="700" fill="#0F172A" class="mono">/grill-me</text>
+    <rect x="428" y="1526" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="460" y="1540" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="86" y="1568" font-size="12" fill="#475569">无状态的拷问式采访，适合不在工作目录时</text>
+    <text x="86" y="1586" font-size="12" fill="#475569">打磨计划、设计或写作。</text>
+    <circle cx="88" cy="1604" r="3" fill="#4F46E5"/>
+    <text x="98" y="1608" font-size="10.5" fill="#64748B">位置 · 入口 · 无状态，调用 /grilling</text>
+  </g>
+
+  <!-- 22 handoff -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="1514" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="1514" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="556" y="1544" font-size="14" font-weight="700" fill="#0F172A" class="mono">/handoff</text>
+    <rect x="898" y="1526" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="930" y="1540" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="556" y="1568" font-size="12" fill="#475569">把当前对话压缩成交接文档，供另一个 agent</text>
+    <text x="556" y="1586" font-size="12" fill="#475569">继续；写到系统临时目录，并列出建议技能。</text>
+    <circle cx="558" cy="1604" r="3" fill="#B45309"/>
+    <text x="568" y="1608" font-size="10.5" fill="#64748B">位置 · 交接 · 跨会话、跨目录、跨 harness</text>
+  </g>
+
+  <!-- 23 teach -->
+  <g filter="url(#shadow)">
+    <rect x="1004" y="1514" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1004" y="1514" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="1026" y="1544" font-size="14" font-weight="700" fill="#0F172A" class="mono">/teach</text>
+    <rect x="1368" y="1526" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="1400" y="1540" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="1026" y="1568" font-size="12" fill="#475569">把当前目录当教学工作区，跨多个会话</text>
+    <text x="1026" y="1586" font-size="12" fill="#475569">教一个概念或技能，学习状态保存在文件里。</text>
+    <circle cx="1028" cy="1604" r="3" fill="#B45309"/>
+    <text x="1038" y="1608" font-size="10.5" fill="#64748B">位置 · 学习 · 当前目录是状态化工作区</text>
+  </g>
+
+  <!-- 24 to-questionnaire -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="1634" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="1634" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="86" y="1664" font-size="14" font-weight="700" fill="#0F172A" class="mono">/to-questionnaire</text>
+    <rect x="428" y="1646" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="460" y="1660" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="86" y="1688" font-size="12" fill="#475569">把无法独自回答的决策变成 Markdown 问卷；</text>
+    <text x="86" y="1706" font-size="12" fill="#475569">采访的是怎么发、发给谁，而不是主题本身。</text>
+    <circle cx="88" cy="1724" r="3" fill="#B45309"/>
+    <text x="98" y="1728" font-size="10.5" fill="#64748B">位置 · 问人 · 采访「怎么发」而非主题</text>
+  </g>
+
+  <!-- 25 wait-what -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="1634" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="1634" width="5" height="104" rx="2.5" fill="#4F46E5"/>
+    <text x="556" y="1664" font-size="14" font-weight="700" fill="#0F172A" class="mono">/wait-what</text>
+    <rect x="898" y="1646" width="64" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="930" y="1660" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">用户调用</text>
+    <text x="556" y="1688" font-size="12" fill="#475569">消息没听懂时喊停：让 agent 补上你缺的上下文，</text>
+    <text x="556" y="1706" font-size="12" fill="#475569">用平实语言与 GLOSSARY 词汇重讲一遍。</text>
+    <circle cx="558" cy="1724" r="3" fill="#64748B"/>
+    <text x="568" y="1728" font-size="10.5" fill="#64748B">位置 · 纠偏 · 随时打断，重新解释</text>
+  </g>
+
+  <text x="64" y="1768" font-size="12" font-weight="700" fill="#059669">模型调用 · MODEL-INVOKED · 2</text>
+
+  <!-- 26 grilling -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="1786" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="1786" width="5" height="104" rx="2.5" fill="#059669"/>
+    <text x="86" y="1816" font-size="14" font-weight="700" fill="#0F172A" class="mono">/grilling</text>
+    <rect x="428" y="1798" width="64" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="460" y="1812" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">模型调用</text>
+    <text x="86" y="1840" font-size="12" fill="#475569">采访原语：把设计当成决策树，按 frontier</text>
+    <text x="86" y="1858" font-size="12" fill="#475569">逐轮提问，每题附一个推荐答案。</text>
+    <circle cx="88" cy="1876" r="3" fill="#7C3AED"/>
+    <text x="98" y="1880" font-size="10.5" fill="#64748B">位置 · 原语 · grill-*、triage、wayfinder 共用</text>
+  </g>
+
+  <!-- 27 writing-for-agents -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="1786" width="446" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="1786" width="5" height="104" rx="2.5" fill="#059669"/>
+    <text x="556" y="1816" font-size="14" font-weight="700" fill="#0F172A" class="mono">/writing-for-agents</text>
+    <rect x="898" y="1798" width="64" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="930" y="1812" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">模型调用</text>
+    <text x="556" y="1840" font-size="12" fill="#475569">写给 agent 看的文档：技能、AGENTS.md / CLAUDE.md、</text>
+    <text x="556" y="1858" font-size="12" fill="#475569">被指针引用的文档；关键是上下文指针的措辞。</text>
+    <circle cx="558" cy="1876" r="3" fill="#64748B"/>
+    <text x="568" y="1880" font-size="10.5" fill="#64748B">位置 · 写作 · 也可被 /retro 调用</text>
+  </g>
+
+  <!-- ============ SECTION 04: NON-PROMOTED ============ -->
+  <g>
+    <rect x="64" y="1940" width="34" height="34" rx="9" fill="#B45309"/>
+    <text x="81" y="1963" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">04</text>
+    <text x="112" y="1965" class="h2">非发布桶 · 13 个技能</text>
+    <text x="430" y="1964" font-size="12.5" fill="#64748B">in-progress 9 个（公开 beta） + misc 4 个（冻结）；不随插件发布</text>
+  </g>
+
+  <text x="64" y="1994" font-size="12" font-weight="700" fill="#B45309">in-progress · 9 · 公开 beta，可用 npx skills 单独安装</text>
+
+  <!-- in-progress row 1 -->
+  <g>
+    <rect x="64" y="2012" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="2012" width="4" height="64" rx="2" fill="#B45309"/>
+    <text x="82" y="2037" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/chief-of-staff</text>
+    <text x="82" y="2057" font-size="10.5" fill="#64748B">把工作分发给全新子 agent，并把经验记进带日期的 wiki。</text>
+  </g>
+  <g>
+    <rect x="534" y="2012" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="2012" width="4" height="64" rx="2" fill="#B45309"/>
+    <text x="552" y="2037" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/claude-handoff</text>
+    <text x="552" y="2057" font-size="10.5" fill="#64748B">把当前对话交给一个立即开工的后台 agent（claude --bg）。</text>
+  </g>
+  <g>
+    <rect x="1004" y="2012" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1004" y="2012" width="4" height="64" rx="2" fill="#B45309"/>
+    <text x="1022" y="2037" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/loop-me</text>
+    <text x="1022" y="2057" font-size="10.5" fill="#64748B">用多轮 grilling 把想构建的工作流整理成可实现的 spec。</text>
+  </g>
+
+  <!-- in-progress row 2 -->
+  <g>
+    <rect x="64" y="2088" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="2088" width="4" height="64" rx="2" fill="#B45309"/>
+    <text x="82" y="2113" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/perfect-docs</text>
+    <text x="82" y="2133" font-size="10.5" fill="#64748B">文档站的目标状态：每个事实只有一个家，概念按学习顺序展开。</text>
+  </g>
+  <g>
+    <rect x="534" y="2088" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="2088" width="4" height="64" rx="2" fill="#B45309"/>
+    <text x="552" y="2113" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/setup-ts-deep-modules</text>
+    <text x="552" y="2133" font-size="10.5" fill="#64748B">用 dependency-cruiser 把 TS 包约束成深模块，只从入口进入。</text>
+  </g>
+  <g>
+    <rect x="1004" y="2088" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1004" y="2088" width="4" height="64" rx="2" fill="#B45309"/>
+    <text x="1022" y="2113" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/software-factory</text>
+    <text x="1022" y="2133" font-size="10.5" fill="#64748B">设计软件工厂的共享语言：它跑的任务与接入的服务。</text>
+  </g>
+
+  <!-- in-progress row 3 -->
+  <g>
+    <rect x="64" y="2164" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="2164" width="4" height="64" rx="2" fill="#B45309"/>
+    <text x="82" y="2189" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/writing-beats</text>
+    <text x="82" y="2209" font-size="10.5" fill="#64748B">写作 exploit：把素材组织成一段段 beat 的旅程。</text>
+  </g>
+  <g>
+    <rect x="534" y="2164" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="2164" width="4" height="64" rx="2" fill="#B45309"/>
+    <text x="552" y="2189" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/writing-fragments</text>
+    <text x="552" y="2209" font-size="10.5" fill="#64748B">写作 explore：只挖原始片段，不急着定结构。</text>
+  </g>
+  <g>
+    <rect x="1004" y="2164" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1004" y="2164" width="4" height="64" rx="2" fill="#B45309"/>
+    <text x="1022" y="2189" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/writing-shape</text>
+    <text x="1022" y="2209" font-size="10.5" fill="#64748B">写作 exploit：把原始素材逐段塑造成文章。</text>
+  </g>
+
+  <text x="64" y="2260" font-size="12" font-weight="700" fill="#64748B">misc · 4 · 冻结，不再维护</text>
+
+  <!-- misc row 1 -->
+  <g>
+    <rect x="64" y="2278" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="2278" width="4" height="64" rx="2" fill="#94A3B8"/>
+    <text x="82" y="2303" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/git-guardrails-claude-code</text>
+    <text x="82" y="2323" font-size="10.5" fill="#64748B">用 Claude Code hook 拦截危险 git 命令。</text>
+  </g>
+  <g>
+    <rect x="534" y="2278" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="534" y="2278" width="4" height="64" rx="2" fill="#94A3B8"/>
+    <text x="552" y="2303" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/migrate-to-shoehorn</text>
+    <text x="552" y="2323" font-size="10.5" fill="#64748B">把测试里的 as 断言迁移到 @total-typescript/shoehorn。</text>
+  </g>
+  <g>
+    <rect x="1004" y="2278" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1004" y="2278" width="4" height="64" rx="2" fill="#94A3B8"/>
+    <text x="1022" y="2303" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/scaffold-exercises</text>
+    <text x="1022" y="2323" font-size="10.5" fill="#64748B">生成能过 lint 的练习目录结构。</text>
+  </g>
+
+  <!-- misc row 2 -->
+  <g>
+    <rect x="64" y="2354" width="446" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="64" y="2354" width="4" height="64" rx="2" fill="#94A3B8"/>
+    <text x="82" y="2379" font-size="12.5" font-weight="700" fill="#0F172A" class="mono">/setup-pre-commit</text>
+    <text x="82" y="2399" font-size="10.5" fill="#64748B">配置 Husky、lint-staged、Prettier、类型检查与测试。</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="64" y="2452" font-size="11" fill="#94A3B8">依据 v1.3.2 的 SKILL.md frontmatter 与 README 整理 · 2026-12-10 · 技能描述为中文译注，原文以各技能目录下的 SKILL.md 为准</text>
+  <text x="1450" y="2452" text-anchor="end" font-size="11" fill="#94A3B8">配套总览图：project-overview.svg</text>
+</svg>
