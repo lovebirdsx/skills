@@ -1,0 +1,5 @@
+interface:
+  display_name: "Code Atlas"
+  short_description: "Draw a layered SVG atlas of how code works"
+policy:
+  allow_implicit_invocation: false
