@@ -58,6 +58,7 @@ flowchart TB
 
 - The card ID is always `CARD`, and its label is one space.
 - The first line inside the card is `direction`, matching the `flowchart` line.
+- Inner subgraph titles can carry inline backticks, for example `` subgraph SYS["`EngineServicesRegistry` 边界"] ``. The outer `CARD` label stays one space.
 - Put every node, inner subgraph, and edge inside the card.
 - The last two lines are `style CARD fill:#FFFFFF,stroke:#6B7280,stroke-width:1px` and `linkStyle default stroke:#374151`.
 - The card is not a node and does not count toward any node count.
@@ -68,7 +69,7 @@ flowchart TB
 - One node per line: `id["label"]:::class`.
 - Every node has a class from the eight-class palette.
 - A node label is at most three short lines. Use `<br/>` for line breaks. No other HTML.
-- A flow-step label is `Name<br/>path:line`, for example `Parse input<br/>parser.ts:12-34`.
+- A flow-step label is `Name<br/>path:line`, for example `Parse input<br/>parser.ts:12-34`. Wrap code identifiers in the label in backticks, for example `` EREG["`EditorServiceRegistration`<br/>收集 `clientChannelServices`"]:::context ``; `<br/>` and `path:line` stay outside the backticks.
 - A decision node carries the question only, two lines at most, and no `path:line`. Put the reference on the step before the decision.
 - Use at most three shape kinds per map: rectangle, stadium, diamond, cylinder, circle.
 - There is no node count limit. Split a map when it stops being readable in one pass.
@@ -76,7 +77,7 @@ flowchart TB
 
 ### Edges
 
-- One edge per line: `A -->|"verb"| B`.
+- One edge per line: `A -->|"verb"| B`. Inline backticks work in edge labels too, for example `` A -->|"绑定 `IRemoteChannelClient`"| B ``.
 - Every edge has a label. Labels are verb-first: `读取`, `写入`, `校验`, `发布`, `拒绝`, or `reads`, `writes`, `validates`, `publishes`, `rejects`.
 - `==>` marks the main path. `-->` marks a secondary path. `-.->` marks an async or optional path only.
 - Link `-.->` with an `async` node when the node itself is async or optional.
@@ -238,9 +239,11 @@ Any other Mermaid diagram type is allowed when it answers the question best: `er
 - Write node labels, edge verbs, notes, and subgraph titles in the report language.
 - Keep identifiers, paths, enum values, and SHAs in English.
 - Flowchart flow steps carry `path:line` or `path:start-end` without backticks; bare references become file links in the preview.
-- Link code symbols with backticks: inline in sentence text such as sequence participant aliases, messages, and notes (`` participant P as `HostDialogs` ``, `` P->>S: 调用 `getShimContext` 取快照 ``); in a flowchart the whole label must be one backticked identifier (`` Id["`HostDialogs`"] ``). Identifiers only: no arguments or spaces; qualified names (`Foo.bar`) and empty calls (`run()`) work.
+- Link code symbols with backticks in prose and in every diagram label: flowchart node labels, edge labels, subgraph titles, sequence participant aliases, messages, notes, state labels, transitions, and class relation labels and notes. Examples: `` EREG["`EditorServiceRegistration`<br/>收集 `clientChannelServices`"] ``, `` CH -->|"写入 `clientChannelServices`"| EREG ``, `` subgraph SYS["`EngineServicesRegistry` 边界"] ``, `` participant P as `HostDialogs` ``, `` P->>S: 调用 `getShimContext` 取快照 ``.
+- Backticks contain an identifier, a qualified name (`Foo.bar`), or a call (`run()`, `Foo.bar('x')`), not prose. The linker matches the name before `(`. Backticks around non-symbol text are allowed and render as inline code without a link.
+- A symbol-only node may use the whole-label form `` Id["`HostDialogs`"] ``. It renders in current and older renderers. Inline backticks in composite flowchart labels need a current Universe Editor; older renderers may show the backticks as text and skip the link. Treat that as display degradation, not a map defect, and keep the backticks.
 - A diagram code reference uses the shortest unambiguous file name plus the line. The full path belongs in the section `证据` (`Evidence`) line.
-- Keep each label line within 40 width units, and each decision line within 24. A CJK character counts as 2; any other character counts as 1.
+- Keep each label line within 40 width units, and each decision line within 24. A CJK character counts as 2; any other character counts as 1. Backticks are markup and do not count toward the width.
 - A decision label is the question itself, at most two lines, with no `path:line`.
 - No paragraphs. Two or three short lines at most.
 - Avoid pasting diff text into a label. A label says what the code does, not what the diff looks like.
@@ -256,6 +259,7 @@ Any other Mermaid diagram type is allowed when it answers the question best: `er
 
 - `click`, `href`, external URLs, remote images, `<script>`, `<iframe>`, `javascript:`.
 - HTML other than `<br/>` in a flowchart label.
+- An unbalanced backtick in a label or diagram line.
 - Hex colors outside the shared flowchart block.
 - Custom colors, `classDef`, `style`, or `%%{init}%%` overrides in sequence, state, class, or other native diagrams.
 - More than one accent per flowchart, or no focus marker in a diff map.
@@ -274,6 +278,7 @@ The validator covers the mechanical rules (run `node scripts/check-atlas.mjs --r
 - The map answers its title question from the diagram alone, and the chosen diagram type matches the question.
 - The accent marks the answer or risky part, not decoration, and the focus survives grayscale without hue.
 - Every drawn claim has a reference in the evidence line or the flowchart labels. No reference is a guess.
+- Every code symbol in prose and in diagram labels is wrapped in backticks; every `path:line` reference stays bare.
 - Every branch the question asks about is drawn as nodes or transitions, not hidden in a call order.
 - No secret value appears in any label, note, or prose.
 - No em-dash or en-dash appears anywhere.

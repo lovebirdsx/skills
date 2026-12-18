@@ -102,7 +102,7 @@ The shipped evidence is the map's `证据` (`Evidence`) line plus the flowchart'
 
 The flow map repeats the trace in its node labels. Keep the two in sync:
 
-- The Mermaid label carries the shortest unambiguous file name plus `:start-end` in plain text, for example `check-frontmatter.mjs:27`. The full path belongs in the label only when the short name is not unique.
+- The Mermaid label carries the shortest unambiguous file name plus `:start-end` in plain text, for example `check-frontmatter.mjs:27`. The full path belongs in the label only when the short name is not unique. Wrap code symbols in the label in backticks.
 - The report `证据` (`Evidence`) line carries the full repo-relative path with backticks, plus the symbol when useful.
 - There is no separate evidence table. The map's evidence line is the evidence anchor.
 - For flowcharts, wrap the traced nodes and edges in the outer `CARD` subgraph, with `direction` first inside it matching the `flowchart` line. The card is the diagram's canvas, not a code step. For native diagrams, put code references in the evidence line.

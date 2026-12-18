@@ -66,7 +66,7 @@ Rules:
 
 - Flowcharts wrap in one outer `CARD` subgraph, with a matching `direction`, the card style, and `linkStyle` from [TEMPLATES.md](TEMPLATES.md). The card is not a node.
 - Before settling the list, estimate the grid: main-axis ranks and the widest rank. If the map needs more than six ranks, more than four nodes in one rank, or a self-contained subgraph with three or more nodes would repeat the parent's axis, change the direction or split the map.
-- Keep every label line within 40 width units, and every decision line within 24. A CJK character counts as 2. Use the shortest unambiguous file name plus the line; the full path belongs in the `证据` (`Evidence`) line. A decision node carries the question only, with no `path:line`.
+- Keep every label line within 40 width units, and every decision line within 24. A CJK character counts as 2; backticks are markup and do not count. Use the shortest unambiguous file name plus the line; the full path belongs in the `证据` (`Evidence`) line. A decision node carries the question only, with no `path:line`.
 - A self-contained subgraph with three or more nodes runs perpendicular to its parent. A boundary with three or more internal parts is collapsed to one node and moved to a zoom map. When edges cross a subgraph boundary, Mermaid may ignore the subgraph's `direction`; the outer direction is the reliable lever. Verify the render.
 - A question about rules needs the rules drawn as nodes. A bare call-order flow does not answer "what does it reject?".
 - Put each rule node next to the edge or state it decides. If the report order and the visual order disagree, renumber the step labels so the numbers follow the eye.

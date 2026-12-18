@@ -57,7 +57,7 @@ linkStyle default stroke:#374151
 The layout limits and the reasoning behind them live in [VISUAL-GRAMMAR.md](VISUAL-GRAMMAR.md) section 2. When copying a template, keep these:
 
 - Main axis at six ranks or fewer, four nodes side by side per rank or fewer. If the chain needs a seventh rank or a fifth node in one rank, split the map or change the outer direction.
-- Keep every label line inside its width budget: 40 units for a node, 24 for a decision (one CJK character counts as 2). Use the shortest unambiguous file name plus the line; the full path belongs in the section `证据` (`Evidence`) line.
+- Keep every label line inside its width budget: 40 units for a node, 24 for a decision (one CJK character counts as 2; backticks are markup and do not count). Use the shortest unambiguous file name plus the line; the full path belongs in the section `证据` (`Evidence`) line.
 - A decision node carries the question only: two lines at most, no `path:line`.
 - A self-contained subgraph with three or more nodes runs perpendicular to the outer flow. Collapse a boundary with three or more internal parts and move them to a zoom map.
 - Do not fix a wide map by shrinking spacing. Change the direction or split the map.
@@ -69,6 +69,7 @@ Syntax:
 - Edge: `A -->|"verb"| B`, `A -.->|"async"| B`, `A ==>|"main path"| B`.
 - Card: `subgraph CARD[" "]`, then `direction <same as the flowchart>`, then the body and `end`, then `style CARD fill:#FFFFFF,stroke:#6B7280,stroke-width:1px` and `linkStyle default stroke:#374151`.
 - Inner subgraph: `subgraph ID["text"] ... end`, then optionally `style ID fill:#FFFFFF,stroke:#6B7280,stroke-width:1px`.
+- Symbols: wrap code identifiers in backticks in node labels, edge labels, and subgraph titles, for example `` EREG["`EditorServiceRegistration`<br/>收集 `clientChannelServices`"]:::class ``. Backticks hold an identifier or call only; keep `<br/>` and bare `path:line` outside them. A symbol-only node may be `` Id["`HostDialogs`"]:::class ``.
 - Flow steps: `id["Name<br/>file.ts:12-34 · action"]:::class`, with a step number in the edge label.
 - Every flowchart node has a class. Every flowchart edge has a label. Exactly one node is `accent`.
 - `-.->` is for async or optional paths only. Old or removed paths use a `boundary` node whose label starts with `旧 ·`, `删除 ·`, or `removed`, and a solid edge labeled `旧路径`, `删除`, or `removed`.
@@ -131,7 +132,7 @@ Code mode L2 flow layout. Use `flowchart TD` and number every edge. A rules ques
 subgraph CARD[" "]
   direction TD
   CI["check.yml:27-28<br/>npm run check-frontmatter"]:::context
-  CHK["check-frontmatter.mjs:27<br/>parseDocument"]:::context
+  CHK["check-frontmatter.mjs:27<br/>调用 `parseDocument`"]:::context
   SKILL["SKILL.md<br/>frontmatter"]:::context
   PARSE["拒绝 · 坏 YAML / 重复 key<br/>check-frontmatter.mjs:27"]:::rule
   RULE{"必填字段非空?"}:::accent
@@ -237,10 +238,10 @@ Diff mode map 1. Group the changed areas by responsibility, not by directory. Th
 ```text
 subgraph CARD[" "]
   direction TB
-  subgraph PARSER["Parser"]
+  subgraph PARSER["`Parser`"]
     direction LR
     P["Parse input<br/>parser.ts:12-34"]:::accent
-    V["Validate token<br/>validator.ts:8-19"]:::context
+    V["Validate token<br/>`validateToken` validator.ts:8-19"]:::context
   end
   CALLER["Request handler<br/>handler.ts:40"]:::context
   TEST["Parser test<br/>parser.test.ts:22"]:::context
@@ -264,11 +265,11 @@ Diff mode. Keep the spine short. Put removed behavior on a `boundary` node whose
 subgraph CARD[" "]
   direction TB
   ENTRY["Request handler<br/>handler.ts:40"]:::context
-  CHECK["Validate input<br/>validator.ts:8-19"]:::accent
+  CHECK["`validateInput`<br/>validator.ts:8-19"]:::accent
   WRITE["Write result<br/>store.ts:55"]:::context
   OLD["删除 · Direct write<br/>store.ts:55@base"]:::boundary
   OUT["Output · stored row"]:::output
-  ENTRY ==>|"1. calls"| CHECK
+  ENTRY ==>|"1. calls `validateInput`"| CHECK
   CHECK ==>|"2. allows"| WRITE
   WRITE -->|"3. returns"| OUT
   ENTRY -->|"旧路径"| OLD
@@ -358,14 +359,14 @@ Any other Mermaid diagram type is allowed when it answers the question best. Use
 - For a flowchart, wrap every node, inner subgraph, and edge in the outer `subgraph CARD[" "]` block.
 - Put `direction <LR|RL|TD|TB>` as the first line inside the card, matching the `flowchart` line.
 - Keep the main axis at six ranks or fewer and every rank to four nodes or fewer. A 5 or 6 rank chain with wide labels is vertical (`TB` or `TD`); `LR` or `RL` is for 4 ranks or fewer with short labels.
-- Keep every label line within 40 units (a CJK character counts as 2), and every decision line within 24. Use the shortest unambiguous file name in the diagram; the full path goes in the `证据` (`Evidence`) line.
+- Keep every label line within 40 units (a CJK character counts as 2; backticks do not count), and every decision line within 24. Use the shortest unambiguous file name in the diagram; the full path goes in the `证据` (`Evidence`) line.
 - Give a decision node the question only, two lines at most, and no `path:line`.
 - Give every self-contained subgraph with three or more nodes the perpendicular direction. Collapse a boundary with three or more parts and move them to a zoom map.
 - End the flowchart block with `style CARD fill:#FFFFFF,stroke:#6B7280,stroke-width:1px` and `linkStyle default stroke:#374151`. The `linkStyle` line is last.
 - Keep all eight `classDef` lines. Do not add a ninth class.
 - Give every flowchart node a class and every flowchart edge a label. Exactly one node is `accent`.
 - Use `-.->` for async or optional paths only. Old or removed paths use a `boundary` node whose label starts with `旧 ·`, `删除 ·`, or `removed`, and a solid edge labeled `旧路径`, `删除`, or `removed`.
-- Put `path:line` or `path:start-end` in the label of every flowchart flow step, bare so it becomes a file link. For a symbol link, make the whole node label one backticked identifier (`` Id["`HostDialogs`"] ``); no other text or arguments.
+- Put `path:line` or `path:start-end` in the label of every flowchart flow step, bare so it becomes a file link. Wrap code symbols in backticks in node labels, edge labels, and subgraph titles, for example `` EREG["`EditorServiceRegistration`<br/>收集 `clientChannelServices`"] ``, keeping `<br/>` and `path:line` outside the backticks. A symbol-only node may use the whole-label form (`` Id["`HostDialogs`"] ``).
 - Use the code's own names for functions, scripts, jobs, and states.
 - Write node labels, edge labels, and subgraph titles in the report language. Keep code identifiers, paths, and enum values in English.
 - Draw every branch. Label every edge; use a dashed edge only for an async or optional path.

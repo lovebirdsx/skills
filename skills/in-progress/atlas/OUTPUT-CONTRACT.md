@@ -115,7 +115,7 @@ flowchart TB
 **结论:** <一句话。>
 
 **看图要点:**
-1. `<node label>` 展示了 <要观察什么>。
+1. `<label or symbol>` 展示了 <要观察什么>。
 
 **证据:** `src/index.ts:1-5` (`main`)
 
@@ -138,7 +138,7 @@ Code mode rules:
 - One fenced `mermaid` block per map, and only one.
 - `accTitle` is the heading, word for word. `accDescr` is one sentence that answers the question.
 - `结论` (`Takeaway`) is one sentence. It states the answer, not what the map shows.
-- `看图要点` (`Look for`) is optional. When present, use 0 to 3 items. Each item names a node label in backticks and says what to notice.
+- `看图要点` (`Look for`) is optional. When present, use 0 to 3 items. Each item names a diagram label or symbol in backticks and says what to notice. When a label itself contains backticks, quote the symbol inside it rather than wrapping the whole label.
 - `证据` (`Evidence`) is required and carries at least one repo-relative reference. The report header's commit pins the lines. Each reference is `path:line` or `path:start-end`, plus an optional symbol in parentheses.
 - Write an explicit `<a id="N"></a>` anchor on the line before each `## N.` heading, and `<a id="not-covered"></a>` before `## 未覆盖` (`Not covered`) when that section is present. `下一张` (`Next`) points to the next map's anchor (`#2`). The last map's `下一张` link is optional; when `未覆盖` is present, it points to `#not-covered`.
 - `未覆盖` (`Not covered`) is optional. When present, it lists the deliberate omissions, each with a path or code entry. An empty list means the report is pretending to be complete.
@@ -168,7 +168,7 @@ The diff report opens with the target header, then the map sections and optional
 **结论:** <one sentence answer>
 
 **看图要点:**
-1. `<node label>` ...
+1. `<label or symbol>` ...
 
 **证据:** `src/a.ts:12-34`, `src/b.ts:5`
 
@@ -213,7 +213,16 @@ Diff mode rules:
 - For a shallow clone fallback, say `two-dot fallback` in the base field.
 - If a large module was folded into one map and `未覆盖` is present, list its unshown internals there.
 
-## 5. Evidence line
+## 5. Clickable references
+
+- Wrap code identifiers in backticks in prose and in every Mermaid label: flowchart node labels, edge labels, subgraph titles, sequence participant aliases, messages, notes, state labels and transitions, and class relation labels and notes.
+- Examples: `` EREG["`EditorServiceRegistration`<br/>收集 `clientChannelServices`"] ``, `` CH -->|"写入 `clientChannelServices`"| EREG ``, `` subgraph SYS["`EngineServicesRegistry` 边界"] ``, and in prose `` `getService` ``.
+- Backticks hold an identifier, a qualified name (`Foo.bar`), or a call (`run()`, `Foo.bar('x')`), not prose. They are markup and do not count toward label width limits.
+- Keep `path:line` and `path:start-end` bare so they become file links; place backticks around symbols, not around the file reference.
+- A symbol-only node may keep the whole-label form, for example `` Id["`HostDialogs`"] ``. Inline backticks in composite flowchart labels need a current Universe Editor; older renderers may show the backticks as text and skip the link. Keep the backticks.
+- Every `看图要点` (`Look for`) item names a diagram label or symbol in backticks. When a label itself contains backticks, quote the individual symbols rather than the whole label.
+
+## 6. Evidence line
 
 - Write evidence as backticked references separated by commas: `` `src/a.ts:12-34`, `src/b.ts:5` ``.
 - A reference may carry a symbol after it in parentheses: `` `src/a.ts:12-34` (`parse`) ``.
@@ -225,7 +234,7 @@ Diff mode rules:
 - Every reference must resolve at the stated revision. If you cannot verify it, remove the claim or note it in `未覆盖` when that section is present.
 - No separate evidence file or evidence table. The report carries the evidence.
 
-## 6. Saved file
+## 7. Saved file
 
 Save only when the user asks.
 
@@ -234,14 +243,14 @@ Save only when the user asks.
 - Do not write into an existing file or directory without asking.
 - A saved file is self-contained and uses the same sections as the inline report.
 
-## 7. Redaction and safety
+## 8. Redaction and safety
 
 - Never include a token, password, private URL, customer name, internal hostname, or secret value.
 - If the change contains a secret, say that a value was redacted and name the file and key. Recommend rotation.
 - Do not include external links, images, or executable content in the report.
 - Do not paste a diff hunk into a Mermaid label or the prose.
 
-## 8. Limits
+## 9. Limits
 
 | Item | Limit |
 | --- | --- |
@@ -249,17 +258,18 @@ Save only when the user asks.
 | Nodes, participants, messages, states, transitions, classes, relations, members, notes | No count limit |
 | Flowchart main-axis ranks | 6 |
 | Flowchart widest rank | 4 nodes side by side |
-| Flowchart label line width | 40 units, 24 for a decision (a CJK character counts as 2) |
+| Flowchart label line width | 40 units, 24 for a decision (a CJK character counts as 2; backticks do not count) |
 | Flowchart shape kinds | 3 |
 | Flowchart accent | Exactly 1 |
 | Evidence references | At least 1 per map; no upper cap |
 | Look-for items | 0 to 3 when present |
 
-## 9. Done when
+## 10. Done when
 
 `node scripts/check-atlas.mjs --rules` lists every mechanical check. The draft passes with zero errors, every warning is fixed or explained, and:
 
 - One language runs through the report: prose, headings, field labels, and map type labels match, while technical terms and level names stay in English.
+- Code identifiers in prose and diagram labels are backticked; `path:line` references stay bare.
 - The diagram is still readable in grayscale, and no part relies on color alone.
 - `未覆盖`, if present, is non-empty and honest.
 - No placeholders, no em-dash or en-dash, no secret value, no raw diff hunk, no external link, no refactor proposal.

@@ -93,7 +93,7 @@ Write the map list to `storyboard.md` before drawing. Use [STORYBOARD.md](STORYB
 - `-.->` means async or optional in every mode. For an old or removed path in diff mode, use a `boundary` node whose label starts with `旧 ·`, `删除 ·`, or `removed`, and a solid edge labeled `旧路径`, `删除`, or `removed`. Never use `-.->` for an old path.
 - Put the focus on the accent node or path. In code mode it marks the answer; in diff mode it marks the changed or risky part. Everything else is context.
 - Put `path:line` or `path:start-end` in flowchart flow-step labels using the shortest unambiguous file name. Put the full repo-relative path in the section's `证据` (`Evidence`) line. Do not put file names or line numbers in an L0 diagram.
-- Make references clickable: keep `path:line` bare (file link); for a flowchart symbol link the whole node label must be one backticked identifier, e.g. `` Id["`HostDialogs`"] ``. In prose and native diagram text, wrap identifiers in backticks.
+- Make references clickable: wrap code identifiers in backticks in prose and in every Mermaid label, including flowchart node labels, edge labels, subgraph titles, and native diagram text, for example `` EREG["`EditorServiceRegistration`<br/>收集 `clientChannelServices`"] ``. Keep `path:line` bare for file links. A symbol-only node may keep the whole-label form `` Id["`HostDialogs`"] ``.
 - Every map answers its title question from the diagram alone. If a node needs a sentence to be understood, shorten the node or move the sentence to the report prose.
 - Draw every branch. A question about rules needs the rules drawn as nodes on the flow or state they decide, not hidden in a call order. A flow with two passes labels both passes.
 - Write the map section immediately after the diagram: takeaway, optional look-for items, evidence, and next link, following [OUTPUT-CONTRACT.md](OUTPUT-CONTRACT.md).
@@ -129,11 +129,12 @@ Write the map list to `storyboard.md` before drawing. Use [STORYBOARD.md](STORYB
 - **Maps:** code mode: one L0, one L1, one or more L2 (minimum 3). Diff mode: at least 1. No upper cap; split a map that stops being readable.
 - **Diagram types:** any Mermaid type. Flowcharts use the shared block, the eight-class palette, and the outer `CARD` subgraph. Native diagrams use native syntax with no custom colors, `classDef`, `style`, or `%%{init}` overrides.
 - **Counts:** no node, participant, message, state, transition, class, relation, member, or note count limits.
-- **Layout (flowchart):** main axis 6 ranks or fewer, 4 nodes per rank or fewer, label line 40 width units or fewer (24 for a decision, CJK=2), 3 shape kinds or fewer, exactly one `accent` node.
+- **Layout (flowchart):** main axis 6 ranks or fewer, 4 nodes per rank or fewer, label line 40 width units or fewer (24 for a decision, CJK=2, backticks do not count), 3 shape kinds or fewer, exactly one `accent` node.
 - **L0:** no file names or line numbers in the diagram.
 - **Evidence:** every map has an `证据` (`Evidence`) line with a repo-relative reference that resolves at the pinned revision. Every drawn claim is backed by a reference in the diagram or evidence line. A decision node carries no `path:line`.
 - **Secrets:** no secret value, token, password, private URL, customer name, or internal hostname anywhere. No external link, image, script, or iframe. Only `<br/>` HTML in a flowchart label.
 - **Language and prose:** one language the reader sees; code identifiers, paths, SHAs, level names, and enum values stay in English. No em-dash or en-dash. No pasted diff hunks.
+- **Clickable references:** wrap code identifiers in backticks in prose and in every diagram label; keep `path:line` bare. A symbol-only node may keep the whole-label form. Older renderers may show inline flowchart backticks as text and skip the link; keep the backticks.
 - **Scope:** no refactor proposals, code changes, doc rewrites, or review verdicts.
 
 ## Done when

@@ -144,11 +144,17 @@ MAP SECTION (every map)
 - **层级:** L0|L1|L2 in code mode. **类型:** <label> (<mermaid-type>) in both modes; label is non-empty.
 - Exactly one closed mermaid block. Its first non-comment line is the declaration and equals <mermaid-type>.
 - **结论:** one non-empty line.
-- **看图要点:** optional. When present it needs 1 to 3 numbered items; each backticked label should appear in the diagram (warning).
-- **证据:** at least one backticked path:line or path:start-end, optional (symbol) after the ref.
+- **看图要点:** optional. When present it needs 1 to 3 numbered items; each backticked label or symbol should appear in the diagram (warning).
+- **证据:** at least one backticked path:line or path:start-end, optional (symbol) after the ref. The symbol is backticked inside parentheses.
 - **下一张:** required on every map except the last and should point to #<next number> (warning). With a Not covered section, the last map must point to #not-covered (error); without one, a #not-covered link errors.
 - "## 未覆盖" or "## Not covered" needs <a id="not-covered"></a> on the line before it and at least one list item. Code mode items need a backticked path ending in / or with :line or :start-end.
 - accTitle must match the heading after case and trailing punctuation are normalized (error for flowchart, warning for native). accDescr is required and warns above 200 characters.
+
+LABELS AND SYMBOLS
+- Wrap code identifiers in backticks in prose and in Mermaid labels for clickable symbol links. Backticks work in composite flowchart node labels, edge labels, and subgraph titles, and in native diagram text and notes. A whole-label backticked node (Id["\`HostDialogs\`"]) is valid.
+- Backticks are markup: they do not count toward label width limits. Backticks around non-symbol text are allowed and do not error.
+- Unbalanced backticks on a Mermaid content line are an error.
+- Flowchart: the validator warns when a symbol named in the Evidence line (\`path:line\` (\`symbol\`)) appears unbackticked in a node label, edge label, or subgraph title.
 
 FLOWCHART (error unless marked warning)
 - Line 1 is the shared %%{init...}%% line exactly; one flowchart TB|TD|LR|RL declaration.
@@ -159,7 +165,7 @@ FLOWCHART (error unless marked warning)
 - One edge per line: A -->|"label"| B, every edge labeled, endpoints declared.
 - No click, href, link, external URL, javascript:, href=, script, or iframe; only <br/> is allowed as HTML; hex colors only from the palette.
 - Exactly 1 accent node; at most 3 shape kinds (rectangle, stadium, diamond, cylinder, circle).
-- Node label line at most 40 width units (CJK counts as 2); diamond line at most 24; a diamond carries no path:line.
+- Node label line at most 40 width units (CJK counts as 2; backticks do not count); diamond line at most 24; a diamond carries no path:line.
 - Main axis at most 6 ranks; at most 4 nodes side by side in a rank (longest-path estimate; cycles skip the rank check).
 - A subgraph with 3 or more nodes warns when its direction repeats the parent axis or when edges cross its boundary; verify the render.
 
@@ -171,7 +177,7 @@ NATIVE DIAGRAMS
 - Missing accTitle or accDescr on native diagrams warns.
 - Unrecognized lines in flowchart, sequence, state, and class diagrams warn.
 
-Visual checks the validator does not run: Mermaid rendering, label clipping, aspect ratio, grayscale legibility, and the four review tests. Run those by hand when a renderer is available.
+Visual checks the validator does not run: Mermaid rendering, label clipping, aspect ratio, grayscale legibility, symbol-link coverage beyond Evidence symbols, and the four review tests. Run those by hand when a renderer is available.
 `;
 
 function main() {
@@ -341,10 +347,25 @@ function normalizeText(text) {
 
 function displayWidth(text) {
   let width = 0;
-  for (const char of text) {
+  for (const char of text.replace(/`/g, "")) {
     width += isWideChar(char.codePointAt(0)) ? 2 : 1;
   }
   return width;
+}
+
+function hasUnbalancedBackticks(text) {
+  return (text.match(/`/g) || []).length % 2 === 1;
+}
+
+function unbacktickedLabelText(text) {
+  return text
+    .replace(/`[^`\n]*`/g, " ")
+    .replace(/[A-Za-z0-9_./-]+:\d+(?:-\d+)?(?:@(?:base|head|worktree))?/g, " ")
+    .replace(/[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)+/g, " ")
+    .replace(
+      /[A-Za-z0-9_./-]+\.(?:tsx?|jsx?|mjs|cjs|json|ya?ml|md|txt|css|html|py|go|rs|java|kt|cs|cpp|cc|h|hpp|sh|bash|ps1|sql|toml|xml|svg)\b/g,
+      " ",
+    );
 }
 
 function isWideChar(code) {
@@ -405,6 +426,8 @@ function parseEvidenceLine(text, mode, issues, line) {
     if (mode === "code" && ref.start === null) {
       issues.push(issue("error", "report", line, `code evidence reference needs a line or line range: ${token}`));
     }
+    const symbol = item.match(/\(\s*`([^`]+)`\s*\)/);
+    if (symbol) ref.symbol = symbol[1].trim();
     refs.push(ref);
   }
   return refs;
@@ -905,7 +928,44 @@ function compareClassDef(name, props, issues, line) {
   }
 }
 
+function checkBacktickBalance(map, issues) {
+  const lineBase = map.mermaidLine || map.headingLine;
+  const lines = map.mermaid.map((line) => line.trim()).filter(Boolean);
+  for (const line of lines) {
+    if (line.startsWith("%%") || /^(classDef|style|linkStyle)\b/.test(line)) continue;
+    if (hasUnbalancedBackticks(line)) {
+      issues.push(issue("error", "report", lineBase, `unbalanced backtick in Mermaid line: ${line}`));
+    }
+  }
+}
+
+function checkEvidenceSymbols(map, result, issues) {
+  if (!result.labelTexts || result.labelTexts.length === 0) return;
+  const symbols = new Set();
+  for (const ref of map.evidenceRefs) {
+    if (!ref.symbol) continue;
+    const name = ref.symbol.replace(/\([^)]*\)\s*$/, "").trim();
+    if (name) symbols.add(name);
+  }
+  if (symbols.size === 0) return;
+  const text = unbacktickedLabelText(result.labelTexts.join("\n"));
+  for (const symbol of symbols) {
+    const pattern = new RegExp(`(?<![A-Za-z0-9_$])${escapeRegExp(symbol)}(?![A-Za-z0-9_$])`);
+    if (pattern.test(text)) {
+      issues.push(
+        issue(
+          "warning",
+          "report",
+          map.mermaidLine || map.headingLine,
+          `Evidence symbol \`${symbol}\` appears unbackticked in the diagram; wrap it in backticks`,
+        ),
+      );
+    }
+  }
+}
+
 function checkDiagram(map, labels, mode, issues) {
+  checkBacktickBalance(map, issues);
   const declared = map.declaredType;
   if (declared === "flowchart") return checkFlowchart(map, labels, mode, issues);
   if (declared === "sequenceDiagram") {
@@ -926,7 +986,7 @@ function checkDiagram(map, labels, mode, issues) {
 
 function checkFlowchart(map, labels, mode, issues) {
   const lineBase = map.mermaidLine || map.headingLine;
-  const result = { codeRefs: [], labels: [], nodes: new Set(), edges: [] };
+  const result = { codeRefs: [], labels: [], labelTexts: [], nodes: new Set(), edges: [] };
   const lines = map.mermaid.map((line) => line.trim()).filter(Boolean);
   if (lines.length === 0) {
     issues.push(issue("error", "report", lineBase, "empty mermaid block"));
@@ -1066,9 +1126,10 @@ function checkFlowchart(map, labels, mode, issues) {
     ) {
       continue;
     }
-    const subgraph = line.match(/^subgraph\s+([A-Za-z_][\w-]*)/);
+    const subgraph = line.match(/^subgraph\s+([A-Za-z_][\w-]*)(?:\s*\[\s*"([^"]*)"\s*\])?/);
     if (subgraph) {
       stack.push(subgraph[1]);
+      if (subgraph[2]) result.labelTexts.push(subgraph[2]);
       continue;
     }
     if (line === "end") {
@@ -1084,6 +1145,7 @@ function checkFlowchart(map, labels, mode, issues) {
         issues.push(issue("error", "report", lineBase, `edge ${edge.from} -> ${edge.to} needs a label`));
       }
       result.codeRefs.push(...extractLineRefs(edge.label));
+      result.labelTexts.push(edge.label);
       edges.push(edge);
       continue;
     }
@@ -1101,6 +1163,7 @@ function checkFlowchart(map, labels, mode, issues) {
       }
       nodes.set(node.id, node);
       nodeLabels.push(node.label);
+      result.labelTexts.push(node.label);
       if (!node.cls) {
         issues.push(issue("error", "report", lineBase, `node ${node.id} needs :::class`));
       } else if (!CLASS_STYLES[node.cls]) {
@@ -1452,7 +1515,7 @@ function checkLookForLabels(map, issues) {
   for (const item of map.lookForItems) {
     const ticks = [...item.matchAll(/`([^`]+)`/g)].map((match) => match[1]);
     if (ticks.length === 0) {
-      issues.push(issue("warning", "report", map.headingLine, "Look for item needs a backticked node label"));
+      issues.push(issue("warning", "report", map.headingLine, "Look for item needs a backticked label or symbol"));
       continue;
     }
     for (const tick of ticks) {
@@ -1615,6 +1678,7 @@ function checkCodeReport(text, options) {
     }
     const result = checkDiagram(map, labels, "code", issues);
     checkLookForLabels(map, issues);
+    checkEvidenceSymbols(map, result, issues);
     if (map.level === "L0") {
       const blockText = map.mermaid.join("\n");
       if (extractLineRefs(blockText).length > 0) {
@@ -1714,6 +1778,7 @@ function checkDiffReport(text, options) {
   for (const map of maps) {
     const result = checkDiagram(map, labels, "diff", issues);
     checkLookForLabels(map, issues);
+    checkEvidenceSymbols(map, result, issues);
     const refs = [...map.evidenceRefs];
     if (map.declaredType === "flowchart") {
       refs.push(...(result.codeRefs || []));
@@ -2075,15 +2140,45 @@ function runSelfTest() {
   );
   check(
     "decision path line",
-    codeDoc.replace('  APP["App<br/>src/app.ts:10-20"]:::accent', '  APP{"App?<br/>a.ts:1"}:::accent'),
+    codeDoc.replace('  APP["`App`<br/>src/app.ts:10-20"]:::accent', '  APP{"App?<br/>a.ts:1"}:::accent'),
     codeOptions,
     (issues) => hasError(issues, "decision"),
   );
   check(
     "wide label",
-    codeDoc.replace('  APP["App<br/>src/app.ts:10-20"]:::accent', '  APP["App<br/>EditorCommon/Operations/ShowTimelineConfigOperation.ts:304-313"]:::accent'),
+    codeDoc.replace('  APP["`App`<br/>src/app.ts:10-20"]:::accent', '  APP["App<br/>EditorCommon/Operations/ShowTimelineConfigOperation.ts:304-313"]:::accent'),
     codeOptions,
     (issues) => hasError(issues, "wide"),
+  );
+  check(
+    "backticks do not count toward label width",
+    codeDoc.replace(
+      '  APP["`App`<br/>src/app.ts:10-20"]:::accent',
+      '  APP["`App` `App` `App` `App` `App` `App` `App` `App`"]:::accent',
+    ),
+    codeOptions,
+    clean,
+  );
+  check(
+    "evidence symbol unbackticked warns",
+    codeDoc.replace('  APP["`App`<br/>src/app.ts:10-20"]:::accent', '  APP["App<br/>src/app.ts:10-20"]:::accent'),
+    codeOptions,
+    (issues) => hasWarning(issues, "appears unbackticked"),
+  );
+  check(
+    "subgraph title backticks",
+    codeDoc.replace(
+      '  OUT["Output<br/>src/output.ts:30"]:::output\n  ERR["Error<br/>src/check.ts:40"]:::boundary',
+      '  subgraph TAIL["`App` 输出"]\n  OUT["Output<br/>src/output.ts:30"]:::output\n  ERR["Error<br/>src/check.ts:40"]:::boundary\n  end',
+    ),
+    codeOptions,
+    clean,
+  );
+  check(
+    "unbalanced backtick",
+    codeDoc.replace('  APP["`App`<br/>src/app.ts:10-20"]:::accent', '  APP["`App<br/>src/app.ts:10-20"]:::accent'),
+    codeOptions,
+    (issues) => hasError(issues, "unbalanced backtick"),
   );
   check(
     "em-dash",
@@ -2181,6 +2276,9 @@ function runSelfTest() {
 
   assert.equal(displayWidth("abc"), 3);
   assert.equal(displayWidth("中文"), 4);
+  assert.equal(displayWidth("`Foo`"), 3);
+  assert.equal(displayWidth("`Foo` bar"), 7);
+  assert.equal(parseEvidenceLine("`src/a.ts:1-2` (`run`), `src/b.ts:3`", "code", [], 0)[0].symbol, "run");
   assert.equal(parseRefToken("src/a.ts:10-12@base").rev, "base");
   assert.equal(parseTypeField("sequence (sequenceDiagram)").diagramType, "sequenceDiagram");
   assert.equal(parseEvidenceLine("`src/a.ts:1-2` (`run`), `src/b.ts:3`", "code", [], 0).length, 2);
@@ -2227,7 +2325,7 @@ function makeValidCodeDoc() {
   ]);
   const l1 = mermaid("TB", "How does work move?", "Work moves from the input through the app to the output.", [
     '  IN["Input<br/>src/index.ts:1-5"]:::context',
-    '  APP["App<br/>src/app.ts:10-20"]:::accent',
+    '  APP["`App`<br/>src/app.ts:10-20"]:::accent',
     '  OUT["Output<br/>src/output.ts:30"]:::output',
     '  ERR["Error<br/>src/check.ts:40"]:::boundary',
     '  IN ==>|"1. start"| APP',
@@ -2238,10 +2336,10 @@ function makeValidCodeDoc() {
     "sequenceDiagram",
     "  accTitle: Who calls whom, and in what order?",
     "  accDescr: The app calls the check and writes the output.",
-    "  participant A as App",
+    "  participant A as `App`",
     "  participant C as Check",
     "  participant O as Output",
-    "  A->>C: check",
+    "  A->>C: 调用 `check`",
     "  C-->>A: result",
     "  A->>O: write",
   ].join("\n");
@@ -2296,7 +2394,7 @@ function makeValidCodeDoc() {
     "**Look for:**",
     "1. `App` is the spine.",
     "",
-    "**Evidence:** `src/app.ts:10-20` (`run`)",
+    "**Evidence:** `src/app.ts:10-20` (`App`)",
     "",
     "**Next:** [3. Who calls whom, and in what order?](#3)",
     "",
@@ -2326,11 +2424,11 @@ function makeValidDiffDoc() {
     ...Object.entries(CLASS_STYLES).map(([name, props]) => `  classDef ${name} ${props}`),
     `  ${CARD_SUBGRAPH}`,
     "  direction TB",
-    '  A["Parser<br/>src/a.ts:1-2"]:::accent',
-    '  B["Store<br/>src/b.ts:3"]:::context',
+    '  A["`Parser`<br/>src/a.ts:1-2"]:::accent',
+    '  B["`Store`<br/>src/b.ts:3"]:::context',
     '  C["Test<br/>src/c.ts:4"]:::context',
     '  D["Output<br/>src/d.ts:5"]:::output',
-    '  A -->|"1. calls"| B',
+    '  A -->|"1. 调用 `Store`"| B',
     '  B -->|"2. returns"| C',
     '  C -->|"3. writes"| D',
     "  end",
@@ -2342,10 +2440,10 @@ function makeValidDiffDoc() {
     "  accTitle: 谁按什么顺序调用谁？",
     "  accDescr: 解析器先校验再写入。",
     "  participant A as Client",
-    "  participant B as Parser",
+    "  participant B as `Parser`",
     "  participant C as Store",
     "  A->>B: parse",
-    "  B->>C: validate",
+    "  B->>C: 调用 `validate`",
     "  Note over B,C: 改动: 新增校验",
     "  C-->>B: ok",
     "  B-->>A: result",

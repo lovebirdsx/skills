@@ -186,7 +186,7 @@ Write claims to `ledger.md` while reading, in the temp directory from SKILL.md. 
 
 ## 7. Evidence formats
 
-- In a Mermaid flowchart label: the shortest unambiguous file name plus the line, for example `parser.ts:12-34`. Keep the file reference bare (no backticks).
+- In a Mermaid flowchart label: the shortest unambiguous file name plus the line, for example `parser.ts:12-34`. Keep the file reference bare (no backticks). Wrap code symbols in the label in backticks.
 - In the section `证据` (`Evidence`) line: the repo-relative path plus the line, for example `src/parser.ts:12-34`.
 - Old behavior: append `@base`, for example `src/parser.ts:12-34@base`.
 - Worktree: a current file uses `src/parser.ts:12-34`. A deleted file uses `src/parser.ts:12-34@base`.
