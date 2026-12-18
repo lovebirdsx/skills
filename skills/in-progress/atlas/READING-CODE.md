@@ -1,6 +1,6 @@
 # Reading Code for an Atlas
 
-The atlas is only as good as the reading behind it. This file is the evidence pass. It ends when you can answer the five questions below without guessing. The Mermaid diagram comes after.
+The atlas is only as good as the reading behind it. This file is the evidence pass for code mode. It ends when you can answer the five questions below without guessing. The Mermaid diagram comes after.
 
 ## The five questions
 
@@ -50,9 +50,9 @@ A key flow is not understood until it is traced through the code. For each flow 
 3. Branches: the conditions that change the path, and the line that decides each one.
 4. Output: the return value, file write, event, or exit code.
 
-Record each hop as `path:line` plus a one-line action. The trace becomes the node labels of the Mermaid flow map. Each hop node carries `path:start-end` and the action; the edge carries the step number and the verb. A flow trace has 3 to 6 hops. More than 6 means the map is carrying too much; split the map. The trace records the full path; the diagram may shorten it to the shortest unambiguous file name.
+Record each hop as `path:line` plus a one-line action. The trace becomes the node labels of a Mermaid flow map. Each hop node carries `path:start-end` and the action; the edge carries the step number and the verb. Keep the trace small enough to read in one pass. If it grows long, split the map. The trace records the full path; the diagram may shorten it to the shortest unambiguous file name.
 
-If you cannot trace a flow, do not draw it. Cut it or mark it `Not covered`.
+If you cannot trace a flow, do not draw it. Cut it or mark it `Not covered` when that section is present.
 
 ### 4. History last
 
@@ -65,25 +65,25 @@ Use history to answer "why is it like this?", not to draw a timeline. A history 
 
 ## Parallel scouts
 
-For a repo too large to read in one pass, spawn up to three scouts in parallel, each with a fresh context window:
+Before reading in depth, triage the scope into independent areas: docs, code spine, history, and one area per candidate L2 mechanism. For a multi-area scope, dispatch one scout per area in parallel and start each scout with a fresh context window. Give each scout [SCOUT-BRIEF.md](SCOUT-BRIEF.md).
+
+Default areas:
 
 1. Docs scout: purpose, vocabulary, claimed architecture, ADRs.
 2. Code scout: entry points, spine files, core abstractions, data and external calls.
 3. History scout: key commits, renames, migrations, hot spots.
+4. Mechanism scouts: one per candidate L2 question, each with the files and flow it should trace.
 
-Each scout returns at most 40 lines:
-
-```
-FINDING: <one line>
-EVIDENCE: <path:line-or-range> (<symbol>) @ <short-sha>
-CONFIDENCE: read | grep-only | inferred
-```
+Each scout returns at most 40 lines in the format in [SCOUT-BRIEF.md](SCOUT-BRIEF.md).
 
 Rules:
 
+- Start every scout with a fresh context window.
 - The main agent reads every spine file itself. A scout's paraphrase is a pointer, not evidence.
 - Scouts do not write the atlas. They return findings.
-- If a scout returns `grep-only`, treat it as unverified until you read the file.
+- Merge and deduplicate findings across scouts before storyboarding. If two scouts disagree, read the cited lines.
+- If a scout returns `grep-only` or `inferred`, treat it as unverified until you read the file.
+- If the scope has one narrow area, skip the scouts and read it directly.
 
 ## Evidence notes
 
@@ -94,22 +94,22 @@ Keep a scratch list while reading. It does not ship. For each claim likely to be
 - Line: the smallest range that supports the claim. Use `path:12` for one line and `path:12-34` for a block. If the file moves, the commit still resolves the old lines.
 - Confidence: `read`, `inferred`, or `docs-drift`. Only `read` claims are drawn as facts. If a claim is inferred, say so in the map takeaway.
 
-The shipped evidence is the map's `代码入口` (`Code entry`) plus the diagram's `path:line` labels. If a claim cannot be tied to a code location, it does not go in a diagram.
+The shipped evidence is the map's `证据` (`Evidence`) line plus the flowchart's `path:line` labels. The report header's `提交` (`Commit`) field pins the atlas to one commit. If a claim cannot be tied to a code location, it does not go in a diagram.
 
 ## Mermaid code references
 
 The flow map repeats the trace in its node labels. Keep the two in sync:
 
 - The Mermaid label carries the shortest unambiguous file name plus `:start-end` in plain text, for example `check-frontmatter.mjs:27`. The full path belongs in the label only when the short name is not unique.
-- The README `代码入口` (`Code entry`) carries the full repo-relative path with backticks, the symbol, and the commit SHA.
-- There is no separate evidence table. The map's `代码入口` is the evidence anchor.
-- Wrap the traced nodes and edges in the outer `CARD` subgraph, with `direction` first inside it matching the `flowchart` line. The card is the diagram's canvas, not a code step.
+- The report `证据` (`Evidence`) line carries the full repo-relative path with backticks, plus the symbol when useful.
+- There is no separate evidence table. The map's evidence line is the evidence anchor.
+- For flowcharts, wrap the traced nodes and edges in the outer `CARD` subgraph, with `direction` first inside it matching the `flowchart` line. The card is the diagram's canvas, not a code step. For native diagrams, put code references in the evidence line.
 
 ## Redaction
 
 The atlas is a snapshot, not a leak.
 
-- Never copy tokens, passwords, private URLs, customer names, internal hostnames, or secret values into a Mermaid label or the README.
+- Never copy tokens, passwords, private URLs, customer names, internal hostnames, or secret values into a Mermaid label or the report.
 - If a mechanism depends on a secret, describe the mechanism and cite the config key or file, not the value.
 - Redact at read time. Do not write a secret into a draft and remove it later; the draft may be saved.
 - A redacted claim still needs a code location. Use the path and symbol, not the value.
@@ -120,7 +120,7 @@ Docs drift is a finding, not a problem to fix.
 
 - Trust the code.
 - Note the conflict in the map takeaway.
-- Add one line to the README: "Docs say X; code does Y." Do not edit the docs.
+- Add one line to the report: "Docs say X; code does Y." Do not edit the docs.
 - If the drift changes the reader's mental model, make it a map question.
 
 ## Stop condition
@@ -130,7 +130,7 @@ Stop reading when:
 - You can answer the five questions in your own words.
 - You know which three to five mechanisms matter, and which are detail.
 - Every candidate map has a verified code path.
-- Every flow map has a trace of 3 to 6 code hops.
+- Every flow map has a traced code path that fits in one readable map.
 - You can name what you are deliberately not covering.
 
 Then go to [STORYBOARD.md](STORYBOARD.md).

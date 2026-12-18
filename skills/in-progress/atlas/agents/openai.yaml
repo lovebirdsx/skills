@@ -1,0 +1,5 @@
+interface:
+  display_name: "Atlas"
+  short_description: "Explain code, commits, ranges, or local changes with Mermaid maps"
+policy:
+  allow_implicit_invocation: false
