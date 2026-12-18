@@ -116,11 +116,14 @@ Read in this order:
 | 1 | Entry points, public APIs, core logic, schema, migrations | Read the hunks and enough context to see the enclosing function |
 | 2 | Tests that cover the changed behavior | Read the changed tests and the assertions they exercise |
 | 3 | Config, build, CI | Read the changed keys and how the code consumes them |
-| 4 | Docs, comments | Read only for intent and vocabulary |
+| 4 | Docs, comments | Read only changed hunks or one short grep window for intent and vocabulary |
 | 5 | Lockfiles, generated files, vendored code, minified bundles, snapshots | Record the path and size, do not read line by line |
 | 6 | Binary files, submodule pointers | Record the path and mode, do not diff |
 
 - Read at most 15 source files in depth. Put the rest in `Not covered`.
+- Read source in narrow windows: `grep -n` the symbol first, then read the enclosing function plus a few lines, or use `git diff -U8 --function-context`. Do not `cat` whole files.
+- Do not read a whole design, architecture, or migration doc in diff mode. Use `git diff -- <doc>` for its changed part, or grep a heading or keyword and read one window of a few dozen lines. Keep the total prose doc reading to a few hundred lines. A design doc gives intent and vocabulary, not evidence.
+- If a command output is persisted to a file, read only the slice you need, not the whole file.
 - A rename appears as `R100 old new` in `--name-status`. Read the old path at the base and the new path at the head.
 - A deletion appears as `D <path>`. Read it at the base.
 - An addition appears as `A <path>`. Read it at the head.
@@ -164,7 +167,7 @@ The diff shows what changed. The impact lives outside it.
 
 ## 6. Keep a claim ledger
 
-Write claims down while reading. The ledger does not ship.
+Write claims to `ledger.md` while reading, in the temp directory from SKILL.md. The ledger does not ship, but it survives a context compaction, so append to it as you go and read it instead of re-reading source after a compaction.
 
 | Field | Meaning |
 | --- | --- |

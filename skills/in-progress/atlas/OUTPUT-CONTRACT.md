@@ -257,16 +257,8 @@ Save only when the user asks.
 
 ## 9. Done when
 
-- The mode, target or scope, and pinned revisions are recorded.
-- Code mode has a title, metadata line, reading guide, map index, and at least 3 maps. Diff mode has the target header and at least 1 map.
-- The report has the map index and one section per map in code mode. `未覆盖` (`Not covered`) is optional.
-- Every map heading has `<a id="N"></a>` on the line before it. If `## 未覆盖` (`Not covered`) is present, it has `<a id="not-covered"></a>` and the last map's `下一张` (`Next`) link points to it.
-- Every map has a question, a type with a Mermaid type in parentheses, a Mermaid diagram, a takeaway, and an evidence line with at least one reference. Every map except the last has a next link.
-- Every Mermaid diagram has `accTitle` and `accDescr` when required, and every flowchart has all eight palette classes and exactly one accent.
-- Every flowchart wraps its content in the outer `CARD` subgraph, puts a matching `direction` first inside the card, uses the exact card style, and ends with `linkStyle default stroke:#374151`.
-- Every flowchart keeps its main axis at six ranks or fewer and each rank to four nodes or fewer.
-- Every label line is within 40 units, every decision line within 24, and no decision node carries a `path:line`.
-- Every evidence reference and every diagram `path:line` reference verifies at the pinned revision when the validator is run with `--repo`.
+`node scripts/check-atlas.mjs --rules` lists every mechanical check. The draft passes with zero errors, every warning is fixed or explained, and:
+
 - One language runs through the report: prose, headings, field labels, and map type labels match, while technical terms and level names stay in English.
 - The diagram is still readable in grayscale, and no part relies on color alone.
 - `未覆盖`, if present, is non-empty and honest.

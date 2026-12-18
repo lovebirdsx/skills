@@ -41,6 +41,8 @@ Read the spine, not every file:
 
 Read the actual definitions. A grep hit is a pointer, not evidence.
 
+Read in narrow windows: `grep -n` the symbol first, then read the enclosing function plus a few lines. Do not `cat` whole files. If a command output is persisted to a file, read only the slice you need.
+
 ### 3. Flow trace
 
 A key flow is not understood until it is traced through the code. For each flow the atlas will draw:
@@ -87,7 +89,7 @@ Rules:
 
 ## Evidence notes
 
-Keep a scratch list while reading. It does not ship. For each claim likely to be drawn, record:
+Write the claim ledger to `ledger.md` in the temp directory from SKILL.md while reading. It does not ship, but it survives a context compaction, so append to it as you go and resume from it instead of re-reading source. For each claim likely to be drawn, record:
 
 - Claim: one sentence a reader could act on.
 - Evidence: repo-relative path with a line or line range plus a symbol, and the short commit SHA. The commit pins the lines.

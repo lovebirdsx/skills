@@ -103,8 +103,83 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+const RULES_TEXT = `Atlas validator rules. Do not read this script's source; this list is the rule set.
+
+Usage:
+  code: node check-atlas.mjs <draft.md> --repo <repo> --mode code
+  diff: node check-atlas.mjs <draft.md> --repo <repo> --mode diff --target commit|range|worktree --base <sha> --head <sha>
+  options: --skip-repo (skip git path and line checks), --self-test, --rules, --help
+Exit code is 1 when any error is reported. Fix every error and explain or fix every warning.
+
+REPORT-WIDE (error unless marked warning)
+- One language only: the Chinese label set or the English label set, never both.
+  zh labels: 如何阅读这张图谱, 地图索引, 目标, 范围, 提交, 读者, 图谱数, 对象, 基线, 变更, 层级, 类型, 结论, 看图要点, 证据, 下一张, 未覆盖
+  en labels: How to read this atlas, Map index, Target, Scope, Commit, Audience, Maps, Object, Base, Change, Level, Type, Takeaway, Look for, Evidence, Next, Not covered
+- No em-dash or en-dash anywhere.
+- No placeholder text: TODO, TBD, FIXME, XXX, {{...}}, <question>, <path>, <sha>, <module>.
+- No secret patterns (ghp_, github_pat_, sk-, AKIA, -----BEGIN), no http(s):// URLs, no ![...] images or <svg>, <script>, <iframe>.
+
+CODE MODE
+- Starts with a # title. Has "## 如何阅读这张图谱" and "## 地图索引" (or the English pair).
+- Metadata: **范围:**, **提交:** (7-40 hex SHA, optional +dirty), **读者:** (warning when missing), **图谱数:** equal to the map count.
+- At least 3 maps: one L0, one L1, one or more L2. Map numbers start at 1 and are contiguous.
+- Map index header: | # | 问题 | 层级 | 类型 | 证据 | (English: | # | Question | Level | Type | Evidence |).
+- One index row per map. Question, level, type, and first evidence ref match the map section.
+- Every evidence ref needs path:line or path:start-end and must resolve at the header commit with in-range lines (skipped with --skip-repo).
+- L0 diagrams must not contain file names or line numbers.
+- Flowchart display names must resolve to one file at the commit; ambiguous or unknown names warn.
+
+DIFF MODE
+- Starts with "## 目标" (or "## Target") and a header with **对象:**, **基线:**, **变更:**, **图谱数:**.
+- **对象:** starts with the --target word: commit, range, or worktree.
+- At least 1 map; header map count matches.
+- Every map needs at least one ref that resolves and points to a changed file; a ref to an unchanged file warns.
+- Bare file paths are allowed in Evidence in diff mode. Code mode needs path:line or path:start-end.
+- @base, @head, and @worktree select the revision; default is head (worktree for target worktree).
+- Short paths resolve by unique suffix; ambiguous paths warn, missing paths and out-of-range lines error.
+
+MAP SECTION (every map)
+- <a id="N"></a> on the line directly before "## N. <question>".
+- The question ends with ? or ？.
+- **层级:** L0|L1|L2 in code mode. **类型:** <label> (<mermaid-type>) in both modes; label is non-empty.
+- Exactly one closed mermaid block. Its first non-comment line is the declaration and equals <mermaid-type>.
+- **结论:** one non-empty line.
+- **看图要点:** optional. When present it needs 1 to 3 numbered items; each backticked label should appear in the diagram (warning).
+- **证据:** at least one backticked path:line or path:start-end, optional (symbol) after the ref.
+- **下一张:** required on every map except the last and should point to #<next number> (warning). With a Not covered section, the last map must point to #not-covered (error); without one, a #not-covered link errors.
+- "## 未覆盖" or "## Not covered" needs <a id="not-covered"></a> on the line before it and at least one list item. Code mode items need a backticked path ending in / or with :line or :start-end.
+- accTitle must match the heading after case and trailing punctuation are normalized (error for flowchart, warning for native). accDescr is required and warns above 200 characters.
+
+FLOWCHART (error unless marked warning)
+- Line 1 is the shared %%{init...}%% line exactly; one flowchart TB|TD|LR|RL declaration.
+- Exactly one subgraph CARD[" "] wrapping every node and edge; first line inside is direction <same as flowchart>.
+- Exactly one style CARD fill:#FFFFFF,stroke:#6B7280,stroke-width:1px; exactly one linkStyle default stroke:#374151, as the last line.
+- All 8 classDef lines (accent, context, external, boundary, async, data, output, rule) match exactly; no extra or duplicate classDef.
+- One node per line: id[...]:::class, unique ids, every node has a palette class.
+- One edge per line: A -->|"label"| B, every edge labeled, endpoints declared.
+- No click, href, link, external URL, javascript:, href=, script, or iframe; only <br/> is allowed as HTML; hex colors only from the palette.
+- Exactly 1 accent node; at most 3 shape kinds (rectangle, stadium, diamond, cylinder, circle).
+- Node label line at most 40 width units (CJK counts as 2); diamond line at most 24; a diamond carries no path:line.
+- Main axis at most 6 ranks; at most 4 nodes side by side in a rank (longest-path estimate; cycles skip the rank check).
+- A subgraph with 3 or more nodes warns when its direction repeats the parent axis or when edges cross its boundary; verify the render.
+
+NATIVE DIAGRAMS
+- sequenceDiagram: no rect, box, click, href, link, classDef, style, or %%{init. One level of alt/else/end only. At least 1 message. Undeclared participants warn. Message label at most 50 units. Diff mode warns when no Note marks the change.
+- stateDiagram-v2: same forbidden list. At least 1 transition. Transition label at most 40 units. Diff mode warns when no note marks the change.
+- classDiagram: same forbidden list. Diff mode needs at least one <<changed>> class. Relation label at most 40 units.
+- Other native types: no %%{init, style, classDef, custom colors, click, href, link, script, or iframe; must have content.
+- Missing accTitle or accDescr on native diagrams warns.
+- Unrecognized lines in flowchart, sequence, state, and class diagrams warn.
+
+Visual checks the validator does not run: Mermaid rendering, label clipping, aspect ratio, grayscale legibility, and the four review tests. Run those by hand when a renderer is available.
+`;
+
 function main() {
   const args = process.argv.slice(2);
+  if (args.includes("--help") || args.includes("-h") || args.includes("--rules")) {
+    console.log(RULES_TEXT);
+    return;
+  }
   if (args.includes("--self-test")) {
     runSelfTest();
     return;
@@ -143,7 +218,7 @@ function parseArgs(args) {
   }
   if (positional.length !== 1) {
     fatal(
-      "Usage: node check-atlas.mjs <report.md> --repo <repo> --mode code|diff [--target commit|range|worktree --base <sha> --head <sha>] [--skip-repo] [--self-test]",
+      "Usage: node check-atlas.mjs <report.md> --repo <repo> --mode code|diff [--target commit|range|worktree --base <sha> --head <sha>] [--skip-repo] [--self-test] [--rules]",
     );
   }
   options.file = resolve(positional[0]);

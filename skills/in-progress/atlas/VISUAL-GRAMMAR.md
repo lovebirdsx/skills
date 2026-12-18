@@ -269,18 +269,11 @@ Any other Mermaid diagram type is allowed when it answers the question best: `er
 
 ## 10. Review checklist
 
-- The map answers its title question from the diagram alone.
-- The chosen diagram type matches the question and is not decoration.
-- The map type field names the Mermaid type in parentheses, and it matches the diagram declaration.
-- Every flowchart node has a palette class. Exactly one is `accent`.
-- Every flowchart edge has a label. Async or optional paths are dashed and carry an `async` node when appropriate.
-- Old or removed paths in diff mode use a `boundary` node and a solid edge, never `-.->`.
-- The card is present, its `direction` matches the `flowchart` line, `style CARD` is exact, and `linkStyle` is last.
-- The main axis has six ranks or fewer, and each rank has four nodes or fewer.
-- Every label line is within 40 units, and every decision line within 24.
-- Sequence, state, class, and other native diagrams are inside their layout rules and carry a focus marker in diff mode.
-- No custom colors in native diagrams.
-- The focus part survives grayscale.
-- Every claim has a reference in the evidence line or the flowchart labels. No reference is a guess.
+The validator covers the mechanical rules (run `node scripts/check-atlas.mjs --rules` for the full list). After it passes, check what it cannot judge:
+
+- The map answers its title question from the diagram alone, and the chosen diagram type matches the question.
+- The accent marks the answer or risky part, not decoration, and the focus survives grayscale without hue.
+- Every drawn claim has a reference in the evidence line or the flowchart labels. No reference is a guess.
+- Every branch the question asks about is drawn as nodes or transitions, not hidden in a call order.
 - No secret value appears in any label, note, or prose.
 - No em-dash or en-dash appears anywhere.

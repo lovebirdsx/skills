@@ -161,7 +161,7 @@ Cut or merge a map when:
 
 ## Before drawing
 
-Settle the map list, and `Not covered` if you include it, before drawing. Check the cut rules, then draw. There is no approval step, and no waiting for user confirmation.
+Settle the map list, and `Not covered` if you include it, before drawing. Write the settled list and `Not covered` items to `storyboard.md` in the temp directory from SKILL.md. Check the cut rules, then draw. There is no approval step, and no waiting for user confirmation. After a compaction, read `storyboard.md` first instead of re-planning.
 
 ## Done when
 
